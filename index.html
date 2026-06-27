@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全屏个人主页</title>
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f5f5f5;
+            /* 防止出现不必要的滚动条 */
+            overflow-x: hidden;
+        }
+
+        /* 导航栏样式 */
+        .nav-bar {
+            /* 修正了拼写 nar-bar -> nav-bar */
+            background: linear-gradient(to right, #d31027, #ea384d);
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed; /* 固定在顶部，随页面滚动（如果页面很长） */
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* 保证导航栏在最上层 */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: white;
+            margin: 0 20px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        /* 激活状态样式 */
+        .nav-menu a.active {
+            border-bottom: 2px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* Banner 区域 - 核心修改部分 */
+        .banner {
+            width: 100%;
+            /* 【关键修改】使用 100vh 让高度占满整个屏幕 */
+            height: 100vh;
+
+            /* 背景图设置 */
+            /* 注意：请将 url() 中的链接替换为你自己的图片地址 */
+            background-image: url('t1/2p.jpg');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover; /* 保证图片铺满且不变形 */
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        /* 遮罩层：让文字在图片上更清晰 */
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* 黑色半透明遮罩 */
+            z-index: 1;
+        }
+
+        /* 内容容器 */
+        .banner-content {
+            position: relative;
+            z-index: 2; /* 确保文字在遮罩层上面 */
+            padding: 20px;
+        }
+
+        /* 标题样式 */
+        .banner h1 {
+            font-size: 4rem; /* 非常大的字体 */
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 副标题样式 */
+        .banner p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div class="nav-bar">
+    <div class="nav-menu">
+        <a href="#" class="active">首页</a>
+        <a href="video.html">视频</a>
+        <a href="video2.html">视频2</a>
+        <a href="image.html">照片</a>
+    </div>
+</div>
+
+<!-- Banner 区域 -->
+<div class="banner">
+    <div class="banner-content">
+    </div>
+</div>
+
+<!-- 这里不需要再写其他的 h2 或 p 标签了，页面打开就是全屏大图 -->
+
+</body>
+</html>

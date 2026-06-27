@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        #d1{
+            width: 50%;
+            margin: 30px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap:15px;
+        }
+        #d2{
+            width: 50px;
+            height: 40px;
+        }
+        img,video{
+            width: 500px;
+            flex: none;
+            height:420px;
+            object-fit:contain;
+            transition: 0.3s;
+        }
+        img:hover,video:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+<div id="d1">
+    <img src="t1/1p.jpg">
+    <img src="t1/2p.jpg">
+    <img src="t1/3p.jpg">
+    <img src="t1/4p.jpg">
+    <video src="t1/a1.mp4" autoplay="autoplay" muted="muted" loop="loop"></video>
+    <video src="t1/a2.mp4" autoplay="autoplay" muted="muted" loop="loop"></video>
+</div>
+</body>
+</html>
